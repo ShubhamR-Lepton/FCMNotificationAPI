@@ -1,0 +1,140 @@
+{
+  "info": {
+    "_postman_id": "fcm-api-collection",
+    "name": "FCM Notification API",
+    "description": "Collection for testing FCM Push Notification API endpoints",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Health Check",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://localhost:5001/api/notification/health",
+          "protocol": "https",
+          "host": ["localhost"],
+          "port": "5001",
+          "path": ["api", "notification", "health"]
+        }
+      }
+    },
+    {
+      "name": "Send Single Notification",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"deviceToken\": \"REPLACE_WITH_YOUR_DEVICE_TOKEN\",\n  \"title\": \"Test Notification\",\n  \"body\": \"This is a test message from .NET API\",\n  \"data\": {\n    \"action\": \"test\",\n    \"timestamp\": \"2024-01-15T10:30:00Z\"\n  },\n  \"badge\": 1,\n  \"sound\": \"default\",\n  \"channelId\": \"default\",\n  \"priority\": \"high\"\n}"
+        },
+        "url": {
+          "raw": "https://localhost:5001/api/notification/send",
+          "protocol": "https",
+          "host": ["localhost"],
+          "port": "5001",
+          "path": ["api", "notification", "send"]
+        }
+      }
+    },
+    {
+      "name": "Send Bulk Notifications",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"deviceTokens\": [\n    \"REPLACE_WITH_DEVICE_TOKEN_1\",\n    \"REPLACE_WITH_DEVICE_TOKEN_2\",\n    \"REPLACE_WITH_DEVICE_TOKEN_3\"\n  ],\n  \"title\": \"Bulk Alert\",\n  \"body\": \"This message goes to multiple users\",\n  \"data\": {\n    \"campaign_id\": \"campaign_123\",\n    \"event_type\": \"promotion\"\n  },\n  \"priority\": \"high\"\n}"
+        },
+        "url": {
+          "raw": "https://localhost:5001/api/notification/send-bulk",
+          "protocol": "https",
+          "host": ["localhost"],
+          "port": "5001",
+          "path": ["api", "notification", "send-bulk"]
+        }
+      }
+    },
+    {
+      "name": "Send Topic Notification",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"topic\": \"sports\",\n  \"title\": \"Score Update\",\n  \"body\": \"Final score: India 5 - Pakistan 3\",\n  \"data\": {\n    \"match_id\": \"match_123456\",\n    \"sport\": \"cricket\",\n    \"notification_type\": \"live_update\"\n  },\n  \"priority\": \"high\"\n}"
+        },
+        "url": {
+          "raw": "https://localhost:5001/api/notification/send-topic",
+          "protocol": "https",
+          "host": ["localhost"],
+          "port": "5001",
+          "path": ["api", "notification", "send-topic"]
+        }
+      }
+    },
+    {
+      "name": "Subscribe to Topic",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"deviceToken\": \"REPLACE_WITH_DEVICE_TOKEN\",\n  \"topic\": \"sports\"\n}"
+        },
+        "url": {
+          "raw": "https://localhost:5001/api/notification/subscribe-topic",
+          "protocol": "https",
+          "host": ["localhost"],
+          "port": "5001",
+          "path": ["api", "notification", "subscribe-topic"]
+        }
+      }
+    },
+    {
+      "name": "Unsubscribe from Topic",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "https://localhost:5001/api/notification/unsubscribe-topic?deviceToken=REPLACE_WITH_DEVICE_TOKEN&topic=sports",
+          "protocol": "https",
+          "host": ["localhost"],
+          "port": "5001",
+          "path": ["api", "notification", "unsubscribe-topic"],
+          "query": [
+            {
+              "key": "deviceToken",
+              "value": "REPLACE_WITH_DEVICE_TOKEN"
+            },
+            {
+              "key": "topic",
+              "value": "sports"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
